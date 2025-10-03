@@ -51,6 +51,10 @@ public partial class Product
     [Required]
     public int MaxStock { get; set; } = int.MaxValue;
 
+    [Column("idPolicy")]
+    public int? IdPolicy { get; set; } = null;
+
+
     [ForeignKey(nameof(IdBrand))]
     [InverseProperty(nameof(Brand.Products))]
     public virtual Brand? NavigationBrand { get; set; } = null;
@@ -58,5 +62,10 @@ public partial class Product
     [ForeignKey(nameof(IdTypeProduct))]
     [InverseProperty(nameof(TypeProduct.Products))]
     public virtual TypeProduct? NavigationTypeProduct { get; set; } = null;
+
+
+    [ForeignKey(nameof(IdPolicy))]
+    [InverseProperty(nameof(Policy.Products))]
+    public virtual Policy? NavigationPolicy { get; set; } = null;
 
 }

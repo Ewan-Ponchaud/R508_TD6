@@ -23,7 +23,7 @@ public class Program
         builder.Services.AddScoped<IDataRepository<Brand>, BrandManager>();
         builder.Services.AddScoped<IDataRepository<TypeProduct>, TypeProductManager>();
         builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("SeriesDbContextRemote")));
+        options.UseNpgsql(builder.Configuration.GetConnectionString("SeriesDbContext")));
         builder.Services.AddAutoMapper(cfg =>
         {
             cfg.AddProfile<App.Mapper.ProductMapper>();

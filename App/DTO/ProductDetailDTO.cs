@@ -27,8 +27,12 @@
 
         public int? Stock { get; set; }
 
+        public string? Policy { get; set; }
+
 
         public bool InRestocking { get; set; }
+
+        public string DisponibilityStatus { get; set; }
 
         
         public override bool Equals(object? obj)

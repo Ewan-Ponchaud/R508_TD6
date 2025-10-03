@@ -8,6 +8,8 @@ public partial class AppDbContext : DbContext
     public DbSet<Brand> Brands { get; set; }
     public DbSet<TypeProduct> TypeProducts { get; internal set; }
 
+    public DbSet<Policy> Policies{ get; set; }
+
     public AppDbContext()
     {
     }
@@ -16,23 +18,29 @@ public partial class AppDbContext : DbContext
         : base(options)
     {
     }
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Product>(e =>
         {
             e.HasKey(p => p.IdProduct);
-            
+
             e.HasOne(p => p.NavigationBrand)
                 .WithMany(m => m.Products)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_product_brand");
-            
+
             e.HasOne(p => p.NavigationTypeProduct)
                 .WithMany(m => m.Products)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_product_type");
-        });
+
+
+            e.HasOne(p => p.NavigationPolicy)
+                .WithMany(m => m.Products)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_product_policy");
+                    });
 
         modelBuilder.Entity<TypeProduct>(e =>
         {
@@ -50,7 +58,7 @@ public partial class AppDbContext : DbContext
                 new TypeProduct { IdTypeProduct = 5, TypeProductName = "Other" }
             );
         });
-        
+
         modelBuilder.Entity<Brand>(e =>
         {
             e.HasKey(p => p.IdBrand);
@@ -79,7 +87,23 @@ public partial class AppDbContext : DbContext
                 new Brand { IdBrand = 13, BrandName = "Paypal" }
             );
         });
-        
+
+
+        modelBuilder.Entity<Policy>(e =>
+        {
+            e.HasKey(p => p.IdPolicy);
+
+            e.HasMany(p => p.Products)
+                .WithOne(m => m.NavigationPolicy)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            e.HasData(
+                new Policy { IdPolicy = 1, PolicyName = "strict" },
+                new Policy { IdPolicy = 2, PolicyName = "pre-order" },
+                new Policy { IdPolicy = 3, PolicyName = "critical" }
+            );
+        });
+
         modelBuilder.Entity<Product>(e =>
         {
             e.HasData(

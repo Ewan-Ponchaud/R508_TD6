@@ -37,5 +37,12 @@ namespace App.Models
             hash.Add(NavigationTypeProduct);
             return hash.ToHashCode();
         }
+
+
+
+
+
+
+
     }
 }

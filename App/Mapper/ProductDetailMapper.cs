@@ -14,10 +14,12 @@ public class ProductDetailMapper : Profile
             .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.ProductName))
             .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.NavigationTypeProduct != null ? src.NavigationTypeProduct.TypeProductName : null))
             .ForMember(dest => dest.Brand, opt => opt.MapFrom(src => src.NavigationBrand != null ? src.NavigationBrand.BrandName : null))
+            .ForMember(dest => dest.Policy, opt => opt.MapFrom(src => src.NavigationPolicy != null ? src.NavigationPolicy.PolicyName : null))
             .ForMember(dest => dest.PhotoName, opt => opt.MapFrom(src => src.PhotoName))
             .ForMember(dest => dest.PhotoUri, opt => opt.MapFrom(src => src.PhotoUri))
             .ForMember(dest => dest.Stock, opt => opt.MapFrom(src => src.ActualStock))
-            .ForMember(dest => dest.InRestocking, opt => opt.MapFrom(src => src.ActualStock <= src.MinStock));
+            .ForMember(dest => dest.InRestocking, opt => opt.MapFrom(src =>  src.ActualStock <= src.MinStock))
+            .ForMember(dest => dest.DisponibilityStatus, opt => opt.MapFrom(src => GetDisponibilityStatus(src)));
 
         // ProduitDetailDto -> Produit
         CreateMap<ProductDetailDTO, Product>()
@@ -35,5 +37,18 @@ public class ProductDetailMapper : Profile
             .ForMember(dest => dest.IdBrand, opt => opt.Ignore())
             .ForMember(dest => dest.MinStock, opt => opt.Ignore())
             .ForMember(dest => dest.MaxStock, opt => opt.Ignore());
+    }
+
+    private bool GetDisponibilityStatus(Product src)
+    {
+        if (src.NavigationPolicy.IdPolicy == 1)
+        {
+            return src.ActualStock <= src.MinStock;
+        }
+        else if (src.NavigationPolicy.IdPolicy == 2)
+        {
+            return /* your condition here */;
+        }
+        return false; // default
     }
 }
